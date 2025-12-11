@@ -1,2 +1,93 @@
-<html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Number Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #e6f7ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .card {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #475569;
+    }
+
+    #result {
+      font-size: 48px;
+      margin: 16px 0;
+      font-weight: 700;
+      color: #2563eb;
+      min-height: 56px;
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Random Number Generator</h1>
+    <p>Click the button to get a random number between 1 and 100.</p>
+    <div id="result" aria-live="polite" role="status">—</div>
+    <button id="generate-btn" type="button">Generate Number</button>
+  </div>
+
+  <script>
+    const resultEl = document.getElementById('result');
+    const button = document.getElementById('generate-btn');
+
+    function getRandomNumber() {
+      // Math.random() returns a value in [0, 1). Multiply by 100 and add 1 to get [1, 100].
+      return Math.floor(Math.random() * 100) + 1;
+    }
+
+    function updateResult() {
+      resultEl.textContent = getRandomNumber();
+    }
+
+    button.addEventListener('click', updateResult);
+  </script>
+</body>
+</html>
